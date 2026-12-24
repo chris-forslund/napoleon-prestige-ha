@@ -1,0 +1,12 @@
+{
+  "domain": "napoleon_prestige",
+  "name": "Napoleon Prestige PRO (read-only)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/chris-forslund/napoleon-prestige-ha",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/chris-forslund/napoleon-prestige-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

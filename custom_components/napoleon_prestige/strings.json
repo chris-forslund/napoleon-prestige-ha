@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {"title": "Napoleon Home account", "description": "Sign in with the account you use in the Napoleon Home app. This integration only reads the grill. It cannot light, adjust or shut it off.",
+               "data": {"email": "Email", "password": "Password"}},
+      "device": {"title": "Choose your grill", "data": {"dsn": "Grill"}},
+      "reauth_confirm": {"title": "Sign in again", "description": "Napoleon rejected the saved password for {email}. Enter the current one.", "data": {"password": "Password"}}
+    },
+    "error": {"invalid_auth": "Napoleon rejected that email or password.", "cannot_connect": "Could not reach the Napoleon cloud.",
+              "rate_limited": "Napoleon asked us to slow down. Wait 15 minutes and try again.", "no_devices": "No grills were found on this account."},
+    "abort": {"already_configured": "This grill is already set up.", "reauth_successful": "Signed in again."}
+  }
+}
