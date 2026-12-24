@@ -38,6 +38,11 @@ class Rules(unittest.TestCase):
         src = (PKG / 'api.py').read_text()
         self.assertIn('iter_chunked', src); self.assertNotIn('content.read(', src)      # content.read(n) can return a partial body
 
+    def test_steady_grill_stays_available_for_fifteen_minutes(self):
+        c = ast.parse((PKG / 'const.py').read_text())
+        stale = [ast.literal_eval(n.value) for n in c.body if isinstance(n, ast.Assign) and n.targets[0].id == 'STALE_SECONDS'][0]
+        self.assertEqual(stale, 900)        # the real grill sends nothing for 5-10 minutes while the temperature holds steady
+
     def test_manifest(self):
         m = json.loads((PKG / 'manifest.json').read_text())
         self.assertEqual((m['domain'], m['iot_class'], m['config_flow'], m['requirements']), ('napoleon_prestige', 'cloud_polling', True, []))

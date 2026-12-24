@@ -9,7 +9,7 @@ Shows the temperatures and status of a Napoleon Prestige PRO grill (built and te
 ## Entities
 | Entity | Notes |
 |---|---|
-| Grill temperature | Unavailable when the grill reports 0 (its way of saying "not measuring"), or the reading is older than 3 minutes. |
+| Grill temperature | Unavailable when the grill reports 0 (its way of saying "not measuring"), or the reading is older than 15 minutes (the grill only reports when the temperature changes, in 5 °C steps, so a steady grill can be quiet for several minutes). |
 | Probe 1, 2, 3 | Wired probes. Unavailable when nothing is plugged in. Compare each with the grill display the first time you use it. |
 | Connected to Napoleon cloud | On or off. |
 | Cabinet light, Hood light, White LED | Status only, never switched. |
@@ -39,7 +39,7 @@ Manual install: copy `custom_components/napoleon_prestige` into your Home Assist
 ## Known limits
 - Only the US cloud has been tried.
 - Wireless probe values, tank units and smoker mode are shown raw because their meaning has not been confirmed.
-- The grill may stop reporting a temperature for a few minutes when idle. The sensor then becomes unavailable instead of showing an old number.
+- The grill only sends a new temperature when it changes (in 5 °C steps). A steady grill can be quiet for 5-10 minutes, and the sensor keeps its last value for up to 15 minutes before becoming unavailable. The `reading_age_seconds` attribute shows how old it is.
 
 ## Privacy and safety
 Credentials go only to Napoleon's cloud sign-in address. Nothing is sent anywhere else, and there is no telemetry.
